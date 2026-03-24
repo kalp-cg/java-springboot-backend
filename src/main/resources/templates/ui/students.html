@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/ui.css}">
+</head>
+<body>
+<div class="wrap">
+    <nav class="nav">
+        <a th:href="@{/ui/dashboard}">Dashboard</a>
+        <a th:href="@{/ui/students}">Students</a>
+        <a th:href="@{/ui/courses}">Courses</a>
+        <a th:href="@{/ui/enrollments}">Enrollments</a>
+        <a th:href="@{/ui/attendance}">Attendance</a>
+        <a th:href="@{/ui/fees}">Fees</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Students</h1>
+        <p class="muted">Create, update, and manage student records.</p>
+    </section>
+
+    <div class="msg ok" th:if="${success}" th:text="${success}"></div>
+    <div class="msg err" th:if="${error}" th:text="${error}"></div>
+
+    <section class="card">
+        <h2>Create Student</h2>
+        <form th:action="@{/ui/students}" th:object="${studentForm}" method="post">
+            <div class="grid">
+                <div>
+                    <label>Roll Number</label>
+                    <input type="text" th:field="*{rollNo}" required>
+                </div>
+                <div>
+                    <label>First Name</label>
+                    <input type="text" th:field="*{firstName}" required>
+                </div>
+                <div>
+                    <label>Last Name</label>
+                    <input type="text" th:field="*{lastName}" required>
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" th:field="*{email}" required>
+                </div>
+                <div>
+                    <label>Phone</label>
+                    <input type="text" th:field="*{phone}">
+                </div>
+                <div>
+                    <label>Date Of Birth</label>
+                    <input type="date" th:field="*{dateOfBirth}">
+                </div>
+                <div>
+                    <label>Department</label>
+                    <input type="text" th:field="*{department}" required>
+                </div>
+                <div>
+                    <label>Semester</label>
+                    <input type="number" min="1" max="12" th:field="*{semester}" required>
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select th:field="*{status}">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+                    </select>
+                </div>
+            </div>
+            <p class="actions">
+                <button class="btn-primary" type="submit">Save Student</button>
+            </p>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Student List</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Roll</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Dept</th>
+                <th>Sem</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.rollNo}"></td>
+                <td th:text="${student.firstName + ' ' + student.lastName}"></td>
+                <td th:text="${student.email}"></td>
+                <td th:text="${student.department}"></td>
+                <td th:text="${student.semester}"></td>
+                <td th:text="${student.status}"></td>
+                <td>
+                    <div class="actions">
+                        <a class="btn btn-ghost" th:href="@{/ui/students/{id}/edit(id=${student.id})}">Edit</a>
+                        <form th:action="@{/ui/students/{id}/delete(id=${student.id})}" method="post">
+                            <button class="btn-danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

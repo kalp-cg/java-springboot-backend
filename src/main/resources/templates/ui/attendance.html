@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/ui.css}">
+</head>
+<body>
+<div class="wrap">
+    <nav class="nav">
+        <a th:href="@{/ui/dashboard}">Dashboard</a>
+        <a th:href="@{/ui/students}">Students</a>
+        <a th:href="@{/ui/courses}">Courses</a>
+        <a th:href="@{/ui/enrollments}">Enrollments</a>
+        <a th:href="@{/ui/attendance}">Attendance</a>
+        <a th:href="@{/ui/fees}">Fees</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Attendance</h1>
+    </section>
+
+    <div class="msg ok" th:if="${success}" th:text="${success}"></div>
+    <div class="msg err" th:if="${error}" th:text="${error}"></div>
+
+    <section class="card">
+        <h2>Record Attendance</h2>
+        <form th:action="@{/ui/attendance}" th:object="${attendanceForm}" method="post">
+            <div class="grid">
+                <div>
+                    <label>Enrollment</label>
+                    <select th:field="*{enrollmentId}" required>
+                        <option value="">Select enrollment</option>
+                        <option th:each="enroll : ${enrollments}" th:value="${enroll.id}" th:text="${enroll.studentRollNo + ' | ' + enroll.courseCode}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Session Date</label>
+                    <input type="date" th:field="*{sessionDate}" required>
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select th:field="*{status}" required>
+                        <option value="">Select status</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+                    </select>
+                </div>
+            </div>
+            <p class="actions">
+                <button class="btn-primary" type="submit">Save Attendance</button>
+            </p>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Attendance Records</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Enrollment ID</th>
+                <th>Student ID</th>
+                <th>Course ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="record : ${attendanceRecords}">
+                <td th:text="${record.id}"></td>
+                <td th:text="${record.enrollmentId}"></td>
+                <td th:text="${record.studentId}"></td>
+                <td th:text="${record.courseId}"></td>
+                <td th:text="${record.sessionDate}"></td>
+                <td th:text="${record.status}"></td>
+                <td>
+                    <form th:action="@{/ui/attendance/{id}/delete(id=${record.id})}" method="post">
+                        <button class="btn-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

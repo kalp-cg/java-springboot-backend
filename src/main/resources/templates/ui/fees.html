@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/ui.css}">
+</head>
+<body>
+<div class="wrap">
+    <nav class="nav">
+        <a th:href="@{/ui/dashboard}">Dashboard</a>
+        <a th:href="@{/ui/students}">Students</a>
+        <a th:href="@{/ui/courses}">Courses</a>
+        <a th:href="@{/ui/enrollments}">Enrollments</a>
+        <a th:href="@{/ui/attendance}">Attendance</a>
+        <a th:href="@{/ui/fees}">Fees</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Fee Payments</h1>
+    </section>
+
+    <div class="msg ok" th:if="${success}" th:text="${success}"></div>
+    <div class="msg err" th:if="${error}" th:text="${error}"></div>
+
+    <section class="card">
+        <h2>Record Fee Payment</h2>
+        <form th:action="@{/ui/fees}" th:object="${feeForm}" method="post">
+            <div class="grid">
+                <div>
+                    <label>Student</label>
+                    <select th:field="*{studentId}" required>
+                        <option value="">Select student</option>
+                        <option th:each="student : ${students}" th:value="${student.id}" th:text="${student.rollNo + ' - ' + student.firstName + ' ' + student.lastName}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Amount</label>
+                    <input type="number" min="1" step="0.01" th:field="*{amount}" required>
+                </div>
+                <div>
+                    <label>Paid On</label>
+                    <input type="date" th:field="*{paidOn}" required>
+                </div>
+                <div>
+                    <label>Mode</label>
+                    <select th:field="*{mode}" required>
+                        <option th:each="mode : ${paymentModes}" th:value="${mode}" th:text="${mode}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select th:field="*{status}" required>
+                        <option th:each="st : ${paymentStatuses}" th:value="${st}" th:text="${st}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Reference Number</label>
+                    <input type="text" th:field="*{referenceNumber}">
+                </div>
+            </div>
+            <p class="actions">
+                <button class="btn-primary" type="submit">Save Payment</button>
+            </p>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Payment List</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Mode</th>
+                <th>Status</th>
+                <th>Reference</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="payment : ${payments}">
+                <td th:text="${payment.id}"></td>
+                <td th:text="${payment.studentRollNo}"></td>
+                <td th:text="${payment.amount}"></td>
+                <td th:text="${payment.paidOn}"></td>
+                <td th:text="${payment.mode}"></td>
+                <td th:text="${payment.status}"></td>
+                <td th:text="${payment.referenceNumber}"></td>
+                <td>
+                    <form th:action="@{/ui/fees/{id}/delete(id=${payment.id})}" method="post">
+                        <button class="btn-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

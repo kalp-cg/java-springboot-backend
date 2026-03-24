@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/ui.css}">
+</head>
+<body>
+<div class="wrap">
+    <nav class="nav">
+        <a th:href="@{/ui/dashboard}">Dashboard</a>
+        <a th:href="@{/ui/courses}">Courses</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Edit Course</h1>
+    </section>
+
+    <div class="msg err" th:if="${error}" th:text="${error}"></div>
+
+    <section class="card">
+        <form th:action="@{/ui/courses/{id}/edit(id=${courseId})}" th:object="${courseForm}" method="post">
+            <div class="grid">
+                <div>
+                    <label>Code</label>
+                    <input type="text" th:field="*{code}" required>
+                </div>
+                <div>
+                    <label>Title</label>
+                    <input type="text" th:field="*{title}" required>
+                </div>
+                <div>
+                    <label>Credits</label>
+                    <input type="number" min="1" max="10" th:field="*{credits}" required>
+                </div>
+                <div>
+                    <label>Department</label>
+                    <input type="text" th:field="*{department}" required>
+                </div>
+                <div>
+                    <label>Semester</label>
+                    <input type="number" min="1" max="12" th:field="*{semester}" required>
+                </div>
+            </div>
+            <p class="actions">
+                <button class="btn-primary" type="submit">Update Course</button>
+                <a class="btn btn-ghost" th:href="@{/ui/courses}">Back</a>
+            </p>
+        </form>
+    </section>
+</div>
+</body>
+</html>
